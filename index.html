@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUBULU - Authentic Labubu Raffle Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(255,222,235,0.4) 0%, rgba(197,243,250,0.4) 25%, rgba(226,240,203,0.4) 50%, rgba(255,243,199,0.4) 75%, rgba(255,222,199,0.4) 100%),
+                        url('https://picsum.photos/seed/labubu-hero/1920/800.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .pastel-gradient {
+            background: linear-gradient(135deg, #ffdeeb 0%, #c5f3fa 25%, #e2f0cb 50%, #fff3c7 75%, #ffdec7 100%);
+        }
+        
+        .logo-text {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px rgba(255,255,255,0.8);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .countdown {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+        
+        .pastel-pink { background-color: #ffdeeb; }
+        .pastel-blue { background-color: #c5f3fa; }
+        .pastel-green { background-color: #e2f0cb; }
+        .pastel-yellow { background-color: #fff3c7; }
+        .pastel-orange { background-color: #ffdec7; }
+        
+        .btn-pastel {
+            background: linear-gradient(135deg, #ffdeeb 0%, #c5f3fa 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-pastel:hover {
+            background: linear-gradient(135deg, #c5f3fa 0%, #ffdeeb 100%);
+            transform: scale(1.05);
+        }
+        
+        .star {
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid #ff9ec7;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 50;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 500;
+            z-index: 100;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .notification.success {
+            background-color: #4CAF50;
+        }
+        
+        .notification.error {
+            background-color: #f44336;
+        }
+        
+        .notification.warning {
+            background-color: #ff9800;
+        }
+        
+        .notification.show {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        .raffle-card {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .countdown-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .badge-glow {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #ff9ec7;
+            box-shadow: 0 0 0 3px rgba(255, 158, 199, 0.1);
+        }
+        
+        .form-input.error {
+            border-color: #f44336;
+        }
+        
+        .form-input.success {
+            border-color: #4CAF50;
+        }
+        
+        .password-strength {
+            height: 4px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .strength-weak { background-color: #f44336; width: 33%; }
+        .strength-medium { background-color: #ff9800; width: 66%; }
+        .strength-strong { background-color: #4CAF50; width: 100%; }
+        
+        .field-error {
+            color: #f44336;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        .field-error.show {
+            display: block;
+        }
+        
+        .autocomplete-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            margin-top: 0.25rem;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 10;
+            display: none;
+        }
+        
+        .autocomplete-suggestions.show {
+            display: block;
+        }
+        
+        .suggestion-item {
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .suggestion-item:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+    
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="logo-container flex items-center">
+                        <img style="height: 60px;width: 150px;" src="img/bubulu.png">
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#home" class="text-gray-700 hover:text-pink-400 transition">Home</a>
+                    <a href="#draws" class="text-gray-700 hover:text-pink-400 transition">Draws</a>
+                    <a href="#winners" class="text-gray-700 hover:text-pink-400 transition">Winners</a>
+                    <a href="#about" class="text-gray-700 hover:text-pink-400 transition">About</a>
+                </nav>
+                <div class="flex space-x-3">
+                    <button id="loginBtn" class="px-4 py-2 text-pink-400 border border-pink-400 rounded-full hover:bg-pink-50 transition">
+                        Login
+                    </button>
+                    <button id="registerBtn" class="px-4 py-2 bg-pink-400 text-white rounded-full hover:bg-pink-500 transition">
+                        Register
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section py-16 md:py-32 relative">
+            <div class="container mx-auto px-4">
+                <div class="text-center">
+                    <div class="inline-block mb-6 floating">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWLdlNYnC7x6S0J9UYsjf6Kk32koTQuUm10g&s" alt="BUBULU Mascot" class="rounded-full shadow-2xl border-4 border-white" alt="BUBULU Mascot" class="rounded-full shadow-2xl border-4 border-white">
+                    </div>
+                    <h2 class="text-4xl md:text-6xl font-bold text-gray-800 mb-4">
+                        Win Authentic Labubu Collectibles
+                    </h2>
+                    <p class="text-xl text-gray-700 mb-8">
+                        Join our daily raffles for genuine Labubu figures
+                    </p>
+                    <button id="getFreeTicketBtn" class="px-8 py-4 bg-white text-pink-500 rounded-full text-lg font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition shimmer">
+                        Get 1 Free Ticket
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+                    <div class="bg-white rounded-2xl p-6 text-center card-hover">
+                        <div class="text-4xl mb-4">💰</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Entries from 20p</h3>
+                        <p class="text-gray-600">Affordable chances to win your favorite Labubu</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 text-center card-hover">
+                        <div class="text-4xl mb-4">🏆</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Winners Every Day</h3>
+                        <p class="text-gray-600">Daily draws with guaranteed winners</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 text-center card-hover">
+                        <div class="text-4xl mb-4">✅</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">100% Authentic</h3>
+                        <p class="text-gray-600">Genuine Labubu products sourced independently</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Super Draw -->
+        <section class="py-12 bg-pastel-yellow">
+            <div class="container mx-auto px-4">
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:w-1/2 relative">
+                            <img src="https://cdn.shopify.com/s/files/1/0708/4415/3891/files/labubu-v3-big-into-energy-series-the-monsters-vinyl-face-plush-dolls_600x600.jpg?v=1745554099" alt="Daily Super Draw" class="w-full h-full object-cover" alt="Daily Super Draw" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-yellow-400 text-white px-4 py-2 rounded-full font-bold badge-glow">
+                                <i class="fas fa-star mr-2"></i>DAILY SUPER DRAW
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 p-8 flex flex-col justify-center">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-star star text-2xl mr-2"></i>
+                                <h3 class="text-2xl font-bold text-gray-800">Daily Super Draw</h3>
+                            </div>
+                            <h4 class="text-xl text-gray-700 mb-4">Today's Prize: Labubu The Monsters Series</h4>
+                            <p class="text-gray-600 mb-6">Enter for a chance to win this exclusive Labubu figure from the popular Monsters series. Limited edition and highly sought after by collectors!</p>
+                            <div class="flex items-center mb-6">
+                                <div class="countdown-circle pastel-pink">
+                                    <span id="superDrawHours">12</span>
+                                </div>
+                                <span class="text-2xl font-bold mx-2">:</span>
+                                <div class="countdown-circle pastel-blue">
+                                    <span id="superDrawMinutes">34</span>
+                                </div>
+                                <span class="text-2xl font-bold mx-2">:</span>
+                                <div class="countdown-circle pastel-green">
+                                    <span id="superDrawSeconds">56</span>
+                                </div>
+                            </div>
+                            <button class="px-6 py-3 btn-pastel text-gray-800 rounded-full font-bold self-start">
+                                Enter Draw
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Active Raffles -->
+        <section id="draws" class="py-12">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Active Raffles</h2>
+                
+                <div class="flex justify-center mb-8">
+                    <div class="bg-white rounded-full shadow-md p-1 flex">
+                        <button class="tab-btn px-6 py-2 rounded-full font-medium tab-active" data-tab="all">All</button>
+                        <button class="tab-btn px-6 py-2 rounded-full font-medium" data-tab="ending-soon">Ending Soon</button>
+                        <button class="tab-btn px-6 py-2 rounded-full font-medium" data-tab="new">New</button>
+                    </div>
+                </div>
+                
+                <div id="rafflesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Raffle cards will be dynamically generated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Winners -->
+        <section id="winners" class="py-12 bg-pastel-blue">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Recent Winners</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-2xl p-6 text-center card-hover">
+                        <div class="relative mb-4">
+                            <img src="https://thumbs.dreamstime.com/b/serious-handsome-young-indian-professional-man-looking-camera-formal-suit-confident-stylish-businessman-executive-legal-315449484.jpg" alt="Winner" class="w-24 h-24 rounded-full mx-auto object-cover">
+                            <div class="absolute -bottom-2 -right-2 bg-yellow-400 text-white rounded-full w-8 h-8 flex items-center justify-center">
+                                <i class="fas fa-trophy text-sm"></i>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-gray-800">Sarah M.</h4>
+                        <p class="text-gray-600">Labubu Macaron</p>
+                        <p class="text-sm text-gray-500 mt-2">2 days ago</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 text-center card-hover">
+                        <div class="relative mb-4">
+                            <img src="https://img.freepik.com/free-photo/medium-shot-man-working-as-real-estate-agent_23-2151064973.jpg?semt=ais_hybrid&w=740&q=80" alt="Winner" class="w-24 h-24 rounded-full mx-auto object-cover">
+                            <div class="absolute -bottom-2 -right-2 bg-yellow-400 text-white rounded-full w-8 h-8 flex items-center justify-center">
+                                <i class="fas fa-trophy text-sm"></i>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-gray-800">James T.</h4>
+                        <p class="text-gray-600">Labubu Zimomo</p>
+                        <p class="text-sm text-gray-500 mt-2">3 days ago</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 text-center card-hover">
+                        <div class="relative mb-4">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRT6uNCSDBvTv62bEy-mjzI0QPBNEXFchV5K0LrwfShV6XoB1HIkFb6k5R2KhIlDo2SFgg&usqp=CAU" alt="Winner" class="w-24 h-24 rounded-full mx-auto object-cover">
+                            <div class="absolute -bottom-2 -right-2 bg-yellow-400 text-white rounded-full w-8 h-8 flex items-center justify-center">
+                                <i class="fas fa-trophy text-sm"></i>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-gray-800">Emma L.</h4>
+                        <p class="text-gray-600">Labubu The Monsters</p>
+                        <p class="text-sm text-gray-500 mt-2">5 days ago</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 text-center card-hover">
+                        <div class="relative mb-4">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMEDWHO3SrnAfS75Tm2flhwVWxZhwwFEwygA&s" alt="Winner" class="w-24 h-24 rounded-full mx-auto object-cover">
+                            <div class="absolute -bottom-2 -right-2 bg-yellow-400 text-white rounded-full w-8 h-8 flex items-center justify-center">
+                                <i class="fas fa-trophy text-sm"></i>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-gray-800">Alex K.</h4>
+                        <p class="text-gray-600">Labubu Forest</p>
+                        <p class="text-sm text-gray-500 mt-2">1 week ago</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-12">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">About BUBULU</h2>
+                    <div class="bg-white rounded-3xl shadow-lg p-8">
+                        <div class="md:flex items-center mb-6">
+                            <img src="https://down-sg.img.susercontent.com/file/sg-11134207-7rd4r-m6wnoout74sb94_tn.webp" alt="About BUBULU" class="w-48 h-48 rounded-2xl mx-auto md:mr-8 object-cover">
+                            <div>
+                                <p class="text-gray-700 mb-4">
+                                    BUBULU is your premier destination for authentic Labubu collectible raffles. We're passionate about bringing collectors together with genuine Labubu figures through fair and exciting raffle draws.
+                                </p>
+                                <p class="text-gray-700 mb-4">
+                                    Our platform connects you with independent sellers offering authentic Labubu products. We ensure every prize is genuine and sourced directly from authorized retailers.
+                                </p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-center">
+                            Join our community of Labubu enthusiasts and get your chance to win these adorable collectibles at affordable entry prices!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-12 pastel-gradient">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-gray-800 mb-2">10,000+</div>
+                        <p class="text-gray-600">Happy Winners</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-gray-800 mb-2">500+</div>
+                        <p class="text-gray-600">Labubu Figures</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-gray-800 mb-2">365</div>
+                        <p class="text-gray-600">Daily Draws</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-gray-800 mb-2">4.9★</div>
+                        <p class="text-gray-600">User Rating</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <img style="height: 60px;width: 150px;" src="img/bubulu.png">
+                    <p class="text-gray-600 text-sm">
+                        Your gateway to authentic Labubu collectibles through exciting raffle draws.
+                    </p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-600 hover:text-pink-400 text-xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-pink-400 text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-pink-400 text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-pink-400 text-xl"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-800 mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-600 hover:text-pink-400">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-pink-400">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-pink-400">FAQ</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-pink-400">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-800 mb-4">Account</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-600 hover:text-pink-400">My Account</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-pink-400">My Tickets</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-pink-400">My Vouchers</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-pink-400">Settings</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-800 mb-4">Newsletter</h3>
+                    <p class="text-gray-600 text-sm mb-4">Subscribe for exclusive offers and new raffle alerts!</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 border border-gray-300 rounded-l-full text-sm flex-1">
+                        <button class="px-4 py-2 bg-pink-400 text-white rounded-r-full text-sm hover:bg-pink-500">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-200 pt-6 text-center">
+                <p class="text-sm text-gray-600">
+                    Bubulu is owned and operated by Star Online Media Limited, an independent reseller of genuine Labubu products. Bubulu is not affiliated with or endorsed by Pop Mart or its brands.
+                </p>
+                <p class="text-xs text-gray-500 mt-4">
+                    © 2025 BUBULU. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Registration Modal -->
+    <div id="registrationModal" class="modal">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl mx-4 overflow-hidden max-h-[90vh] overflow-y-auto">
+            <div class="pastel-gradient p-6 sticky top-0 z-10">
+                <h3 class="text-2xl font-bold text-gray-800 text-center">Create Your Account</h3>
+                <p class="text-gray-700 text-center mt-2">Join BUBULU and get your free ticket voucher!</p>
+            </div>
+            
+            <form id="registrationForm" class="p-6">
+                <!-- Progress Indicator -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center">
+                            <div id="step1" class="w-8 h-8 bg-pink-400 text-white rounded-full flex items-center justify-center text-sm font-bold">1</div>
+                            <div class="w-20 h-1 bg-gray-300 mx-2"></div>
+                        </div>
+                        <div class="flex items-center">
+                            <div id="step2" class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-bold">2</div>
+                            <div class="w-20 h-1 bg-gray-300 mx-2"></div>
+                        </div>
+                        <div class="flex items-center">
+                            <div id="step3" class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-bold">3</div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between mt-2">
+                        <span class="text-xs text-gray-600">Personal Info</span>
+                        <span class="text-xs text-gray-600">Address</span>
+                        <span class="text-xs text-gray-600">Account</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Personal Information -->
+                <div id="step1Content" class="step-content">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">Personal Information</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-2">First Name *</label>
+                            <input type="text" id="firstName" class="form-input w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none" required>
+                            <span class="field-error" id="firstNameError">Please enter your first name</span>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Last Name *</label>
+                            <input type="text" id="lastName" class="form-input w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none" required>
+                            <span class="field-error" id="lastNameError">Please enter your last name</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Date of Birth *</label>
+                        <input type="date" id="dob" class="form-input w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none" required>
+                        <span class="field-error" id="dobError">You must be 18+ to register</span>
+                        <p class="text-xs text-gray-500 mt-1">You must be 18 years or older to participate</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Mobile Number *</label>
+                        <div class="flex">
+                            <select class="px-3 py-2 border border-gray-300 rounded-l-full focus:outline-none">
+                                <option>+44</option>
+                                <option>+1</option>
+                                <option>+61</option>
+                                <option>+86</option>
+                            </select>
+                            <input type="tel" id="mobile" class="form-input flex-1 px-4 py-2 border-t border-b border-r border-gray-300 rounded-r-full focus:outline-none" placeholder="7700 900000" required>
+                        </div>
+                        <span class="field-error" id="mobileError">Please enter a valid mobile number</span>
+                    </div>
+                </div>
+
+                <!-- Step 2: Address -->
+                <div id="step2Content" class="step-content hidden">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">Address Information</h4>
+                    <div class="mb-4 relative">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Address Line 1 *</label>
+                        <input type="text" id="address1" class="form-input w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none" placeholder="Street address" required>
+                        <div class="autocomplete-suggestions" id="addressSuggestions"></div>
+                        <span class="field-error" id="address1Error">Please enter your address</span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Address Line 2</label>
+                        <input type="text" id="address2" class="form-input w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none" placeholder="Apartment, suite, etc. (optional)">
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Town/City *</label>
+                            <input type="text" id="city" class="form-input w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none" required>
+                            <span class="field-error" id="cityError">Please enter your city</span>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-2">County</label>
+                            <input type="text" id="county" class="form-input w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Postcode *</label>
+                            <input type="text" id="postcode" class="form-input w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none" placeholder="e.g., SW1A 1AA" required>
+                            <span class="field-error" id="postcodeError">Please enter a valid UK postcode</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Account Setup -->
+                <div id="step3Content" class="step-content hidden">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">Account Setup</h4>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Email Address *</label>
+                        <input type="email" id="email" class="form-input w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none" placeholder="your@email.com" required>
+                        <span class="field-error" id="emailError">Please enter a valid email address</span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Password *</label>
+                        <div class="relative">
+                            <input type="password" id="password" class="form-input w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none" required>
+                            <button type="button" id="togglePassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="mt-2">
+                            <div class="password-strength" id="passwordStrength"></div>
+                            <p class="text-xs text-gray-500 mt-1">Password must be at least 8 characters with uppercase, lowercase, and numbers</p>
+                        </div>
+                        <span class="field-error" id="passwordError">Password does not meet requirements</span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" class="form-input w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none" required>
+                        <span class="field-error" id="confirmPasswordError">Passwords do not match</span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="flex items-start">
+                            <input type="checkbox" id="termsCheckbox" class="mr-2 mt-1" required>
+                            <span class="text-sm text-gray-700">
+                                I confirm I am 18+ years old and accept the 
+                                <a href="#" class="text-pink-400 hover:underline">Terms & Conditions</a> and 
+                                <a href="#" class="text-pink-400 hover:underline">Privacy Policy</a> *
+                            </span>
+                        </label>
+                        <span class="field-error" id="termsError">You must accept the terms to continue</span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="flex items-start">
+                            <input type="checkbox" id="marketingCheckbox" class="mr-2 mt-1">
+                            <span class="text-sm text-gray-700">
+                                I would like to receive marketing emails about new raffles and special offers
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex justify-between mt-6">
+                    <button type="button" id="prevBtn" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-full font-medium hover:bg-gray-50 hidden">
+                        Previous
+                    </button>
+                    <button type="button" id="nextBtn" class="px-6 py-2 bg-pink-400 text-white rounded-full font-medium hover:bg-pink-500 ml-auto">
+                        Next
+                    </button>
+                    <button type="submit" id="submitBtn" class="px-6 py-2 bg-pink-400 text-white rounded-full font-medium hover:bg-pink-500 hidden">
+                        Create Account
+                    </button>
+                </div>
+            </form>
+            
+            <div class="text-center pb-6">
+                <p class="text-sm text-gray-600">Already have an account? <a href="#" id="showLoginBtn" class="text-pink-400 font-medium">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md mx-4 overflow-hidden">
+            <div class="pastel-gradient p-6">
+                <h3 class="text-2xl font-bold text-gray-800 text-center">Welcome Back!</h3>
+                <p class="text-gray-700 text-center mt-2">Login to your BUBULU account</p>
+            </div>
+            
+            <form id="loginForm" class="p-6">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-input w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none" required>
+                    <span class="field-error" id="loginEmailError">Please enter your email</span>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                    <div class="relative">
+                        <input type="password" id="loginPassword" class="form-input w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none" required>
+                        <button type="button" id="toggleLoginPassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="field-error" id="loginPasswordError">Please enter your password</span>
+                </div>
+                
+                <div class="flex justify-between items-center mb-6">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-2">
+                        <span class="text-sm text-gray-700">Remember me</span>
+                    </label>
+                    <a href="#" class="text-sm text-pink-400 hover:underline">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="w-full py-3 bg-pink-400 text-white rounded-full font-bold hover:bg-pink-500 transition">
+                    Login
+                </button>
+            </form>
+            
+            <div class="text-center pb-6">
+                <p class="text-sm text-gray-600">Don't have an account? <a href="#" id="showRegisterBtn" class="text-pink-400 font-medium">Register</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voucher Success Modal -->
+    <div id="voucherModal" class="modal">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md mx-4 overflow-hidden">
+            <div class="pastel-gradient p-6">
+                <h3 class="text-2xl font-bold text-gray-800 text-center">Your Free Voucher!</h3>
+                <p class="text-gray-700 text-center mt-2">Use this code on our partner's website</p>
+            </div>
+            
+            <div class="p-6 text-center">
+                <div class="bg-gray-100 rounded-2xl p-6 mb-6">
+                    <p class="text-sm text-gray-600 mb-2">Your Voucher Code:</p>
+                    <div class="flex items-center justify-center">
+                        <p id="voucherCode" class="text-2xl font-bold text-gray-800 mr-3">XXXXXXXXXXXX</p>
+                        <button id="copyVoucherBtn" class="px-3 py-1 bg-pink-400 text-white rounded-full text-sm hover:bg-pink-500 transition">
+                            <i class="fas fa-copy mr-1"></i> Copy
+                        </button>
+                    </div>
+                </div>
+                
+                <p class="text-gray-600 mb-6">This voucher has been sent to your email address</p>
+                
+                <button id="closeVoucherModal" class="w-full py-3 bg-pink-400 text-white rounded-full font-bold hover:bg-pink-500 transition">
+                    Start Browsing Draws
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample raffle data with better image seeds
+        const raffles = [
+            {
+                id: 1,
+                title: "Labubu Macaron Series",
+                description: "Cute pastel-colored Labubu figures",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT77icFyzJUGCKasHGhUjpZb2lJsCrsQFYv0w&s",
+                price: 0.20,
+                endTime: new Date(Date.now() + 2 * 60 * 60 * 1000),
+                status: "active",
+                featured: true
+            },
+            {
+                id: 2,
+                title: "Labubu Zimomo Series",
+                description: "Adorable monster-themed Labubu figures",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDQ1uTQTTWpvv4HB8qLQFFg8CBmw0vK18B4w&s",
+                price: 0.25,
+                endTime: new Date(Date.now() + 5 * 60 * 60 * 1000),
+                status: "active",
+                featured: false
+            },
+            {
+                id: 3,
+                title: "Labubu The Monsters",
+                description: "Limited edition monster collection",
+                image: "https://static01.galaxus.com/productimages/4/5/4/0/0/2/5/8/4/9/8/8/6/3/4/2/9/6/7/01982e4e-56fb-7570-808a-c6720e879ce7_720.jpeg",
+                price: 0.30,
+                endTime: new Date(Date.now() + 24 * 60 * 60 * 1000),
+                status: "active",
+                featured: false
+            },
+            {
+                id: 4,
+                title: "Labubu Forest Series",
+                description: "Nature-inspired Labubu figures",
+                image: "https://cdn.shopify.com/s/files/1/0708/4415/3891/files/pop-mart-the-monsters-labubu-have-a-seat-vinyl-face-blind-box_600x600.webp?v=1743925433",
+                price: 0.20,
+                endTime: new Date(Date.now() + 48 * 60 * 60 * 1000),
+                status: "active",
+                featured: false
+            },
+            {
+                id: 5,
+                title: "Labubu Sweet Treats",
+                description: "Dessert-themed Labubu collection",
+                image: "https://toysez.com/cdn/shop/files/15_1_c0eba33b-dadf-4789-9b04-163ef7e2717f.jpg?v=1724868284",
+                price: 0.25,
+                endTime: new Date(Date.now() + 72 * 60 * 60 * 1000),
+                status: "active",
+                featured: false
+            },
+            {
+                id: 6,
+                title: "Labubu Space Adventure",
+                description: "Outer space themed Labubu figures",
+                image: "https://i.scdn.co/image/ab67616d00001e02bf009e97965a3f5117fc89f7",
+                price: 0.35,
+                endTime: new Date(Date.now() + 4 * 60 * 60 * 1000),
+                status: "active",
+                featured: true
+            }
+        ];
+
+        // Address suggestions for autocomplete
+        const addressSuggestions = [
+            "123 Baker Street, London",
+            "221B Baker Street, London",
+            "10 Downing Street, London",
+            "1 Buckingham Palace, London",
+            "30 St Mary Axe, London",
+            "20 Fenchurch Street, London",
+            "The Shard, London",
+            "Canary Wharf, London"
+        ];
+
+        // DOM elements
+        const registrationModal = document.getElementById('registrationModal');
+        const loginModal = document.getElementById('loginModal');
+        const voucherModal = document.getElementById('voucherModal');
+        const registrationForm = document.getElementById('registrationForm');
+        const loginForm = document.getElementById('loginForm');
+        const getFreeTicketBtn = document.getElementById('getFreeTicketBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const loginBtn = document.getElementById('loginBtn');
+        const showLoginBtn = document.getElementById('showLoginBtn');
+        const showRegisterBtn = document.getElementById('showRegisterBtn');
+        const copyVoucherBtn = document.getElementById('copyVoucherBtn');
+        const closeVoucherModal = document.getElementById('closeVoucherModal');
+        const notification = document.getElementById('notification');
+        const rafflesGrid = document.getElementById('rafflesGrid');
+        const voucherCode = document.getElementById('voucherCode');
+
+        // Form step elements
+        let currentStep = 1;
+        const totalSteps = 3;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRaffles('all');
+            startCountdownTimers();
+            setupEventListeners();
+            setupFormValidation();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            getFreeTicketBtn.addEventListener('click', () => {
+                registrationModal.classList.add('active');
+            });
+
+            registerBtn.addEventListener('click', () => {
+                registrationModal.classList.add('active');
+            });
+
+            loginBtn.addEventListener('click', () => {
+                loginModal.classList.add('active');
+            });
+
+            showLoginBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                registrationModal.classList.remove('active');
+                loginModal.classList.add('active');
+            });
+
+            showRegisterBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                loginModal.classList.remove('active');
+                registrationModal.classList.add('active');
+            });
+
+            registrationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (validateAllSteps()) {
+                    generateVoucher();
+                }
+            });
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                handleLogin();
+            });
+
+            copyVoucherBtn.addEventListener('click', () => {
+                const code = voucherCode.textContent;
+                navigator.clipboard.writeText(code).then(() => {
+                    showNotification('Voucher code copied to clipboard!', 'success');
+                });
+            });
+
+            closeVoucherModal.addEventListener('click', () => {
+                voucherModal.classList.remove('active');
+            });
+
+            // Step navigation
+            prevBtn.addEventListener('click', () => {
+                if (currentStep > 1) {
+                    currentStep--;
+                    updateStepDisplay();
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (validateCurrentStep()) {
+                    if (currentStep < totalSteps) {
+                        currentStep++;
+                        updateStepDisplay();
+                    }
+                }
+            });
+
+            // Password visibility toggle
+            document.getElementById('togglePassword').addEventListener('click', () => {
+                const passwordInput = document.getElementById('password');
+                const icon = document.querySelector('#togglePassword i');
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+
+            document.getElementById('toggleLoginPassword').addEventListener('click', () => {
+                const passwordInput = document.getElementById('loginPassword');
+                const icon = document.querySelector('#toggleLoginPassword i');
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+
+            // Tab switching
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+                    btn.classList.add('tab-active');
+                    renderRaffles(btn.dataset.tab);
+                });
+            });
+
+            // Close modals when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === registrationModal) {
+                    registrationModal.classList.remove('active');
+                }
+                if (e.target === loginModal) {
+                    loginModal.classList.remove('active');
+                }
+                if (e.target === voucherModal) {
+                    voucherModal.classList.remove('active');
+                }
+            });
+        }
+
+        // Setup form validation
+        function setupFormValidation() {
+            // Real-time validation
+            document.getElementById('firstName').addEventListener('blur', validateFirstName);
+            document.getElementById('lastName').addEventListener('blur', validateLastName);
+            document.getElementById('dob').addEventListener('blur', validateDOB);
+            document.getElementById('mobile').addEventListener('blur', validateMobile);
+            document.getElementById('address1').addEventListener('blur', validateAddress1);
+            document.getElementById('city').addEventListener('blur', validateCity);
+            document.getElementById('postcode').addEventListener('blur', validatePostcode);
+            document.getElementById('email').addEventListener('blur', validateEmail);
+            document.getElementById('password').addEventListener('input', validatePassword);
+            document.getElementById('confirmPassword').addEventListener('blur', validateConfirmPassword);
+
+            // Address autocomplete
+            document.getElementById('address1').addEventListener('input', (e) => {
+                const value = e.target.value.toLowerCase();
+                const suggestionsDiv = document.getElementById('addressSuggestions');
+                
+                if (value.length > 2) {
+                    const filtered = addressSuggestions.filter(addr => 
+                        addr.toLowerCase().includes(value)
+                    );
+                    
+                    if (filtered.length > 0) {
+                        suggestionsDiv.innerHTML = filtered.map(addr => 
+                            `<div class="suggestion-item" onclick="selectAddress('${addr}')">${addr}</div>`
+                        ).join('');
+                        suggestionsDiv.classList.add('show');
+                    } else {
+                        suggestionsDiv.classList.remove('show');
+                    }
+                } else {
+                    suggestionsDiv.classList.remove('show');
+                }
+            });
+
+            // Hide suggestions when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#address1') && !e.target.closest('#addressSuggestions')) {
+                    document.getElementById('addressSuggestions').classList.remove('show');
+                }
+            });
+        }
+
+        // Address selection
+        function selectAddress(address) {
+            document.getElementById('address1').value = address;
+            document.getElementById('addressSuggestions').classList.remove('show');
+            validateAddress1();
+        }
+
+        // Validation functions
+        function validateFirstName() {
+            const input = document.getElementById('firstName');
+            const error = document.getElementById('firstNameError');
+            if (input.value.trim().length < 2) {
+                input.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+            input.classList.remove('error');
+            input.classList.add('success');
+            error.classList.remove('show');
+            return true;
+        }
+
+        function validateLastName() {
+            const input = document.getElementById('lastName');
+            const error = document.getElementById('lastNameError');
+            if (input.value.trim().length < 2) {
+                input.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+            input.classList.remove('error');
+            input.classList.add('success');
+            error.classList.remove('show');
+            return true;
+        }
+
+        function validateDOB() {
+            const input = document.getElementById('dob');
+            const error = document.getElementById('dobError');
+            const dob = new Date(input.value);
+            const today = new Date();
+            const age = Math.floor((today - dob) / (365.25 * 24 * 60 * 60 * 1000));
+            
+            if (age < 18) {
+                input.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+            input.classList.remove('error');
+            input.classList.add('success');
+            error.classList.remove('show');
+            return true;
+        }
+
+        function validateMobile() {
+            const input = document.getElementById('mobile');
+            const error = document.getElementById('mobileError');
+            const mobileRegex = /^[\d\s]{10,}$/;
+            
+            if (!mobileRegex.test(input.value.replace(/\s/g, ''))) {
+                input.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+            input.classList.remove('error');
+            input.classList.add('success');
+            error.classList.remove('show');
+            return true;
+        }
+
+        function validateAddress1() {
+            const input = document.getElementById('address1');
+            const error = document.getElementById('address1Error');
+            if (input.value.trim().length < 5) {
+                input.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+            input.classList.remove('error');
+            input.classList.add('success');
+            error.classList.remove('show');
+            return true;
+        }
+
+        function validateCity() {
+            const input = document.getElementById('city');
+            const error = document.getElementById('cityError');
+            if (input.value.trim().length < 2) {
+                input.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+            input.classList.remove('error');
+            input.classList.add('success');
+            error.classList.remove('show');
+            return true;
+        }
+
+        function validatePostcode() {
+            const input = document.getElementById('postcode');
+            const error = document.getElementById('postcodeError');
+            const postcodeRegex = /^[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2}$/i;
+            
+            if (!postcodeRegex.test(input.value)) {
+                input.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+            input.classList.remove('error');
+            input.classList.add('success');
+            error.classList.remove('show');
+            return true;
+        }
+
+        function validateEmail() {
+            const input = document.getElementById('email');
+            const error = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(input.value)) {
+                input.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+            input.classList.remove('error');
+            input.classList.add('success');
+            error.classList.remove('show');
+            return true;
+        }
+
+        function validatePassword() {
+            const input = document.getElementById('password');
+            const error = document.getElementById('passwordError');
+            const strengthBar = document.getElementById('passwordStrength');
+            const password = input.value;
+            
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^a-zA-Z0-9]/.test(password)) strength++;
+            
+            // Update strength bar
+            strengthBar.className = 'password-strength';
+            if (strength <= 2) {
+                strengthBar.classList.add('strength-weak');
+            } else if (strength <= 3) {
+                strengthBar.classList.add('strength-medium');
+            } else {
+                strengthBar.classList.add('strength-strong');
+            }
+            
+            if (password.length < 8 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/[0-9]/.test(password)) {
+                input.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+            input.classList.remove('error');
+            input.classList.add('success');
+            error.classList.remove('show');
+            return true;
+        }
+
+        function validateConfirmPassword() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword');
+            const error = document.getElementById('confirmPasswordError');
+            
+            if (password !== confirmPassword.value) {
+                confirmPassword.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+            confirmPassword.classList.remove('error');
+            confirmPassword.classList.add('success');
+            error.classList.remove('show');
+            return true;
+        }
+
+        function validateTerms() {
+            const checkbox = document.getElementById('termsCheckbox');
+            const error = document.getElementById('termsError');
+            
+            if (!checkbox.checked) {
+                error.classList.add('show');
+                return false;
+            }
+            error.classList.remove('show');
+            return true;
+        }
+
+        function validateCurrentStep() {
+            switch(currentStep) {
+                case 1:
+                    return validateFirstName() && validateLastName() && validateDOB() && validateMobile();
+                case 2:
+                    return validateAddress1() && validateCity() && validatePostcode();
+                case 3:
+                    return validateEmail() && validatePassword() && validateConfirmPassword() && validateTerms();
+                default:
+                    return false;
+            }
+        }
+
+        function validateAllSteps() {
+            return validateFirstName() && validateLastName() && validateDOB() && validateMobile() &&
+                   validateAddress1() && validateCity() && validatePostcode() &&
+                   validateEmail() && validatePassword() && validateConfirmPassword() && validateTerms();
+        }
+
+        // Update step display
+        function updateStepDisplay() {
+            // Hide all step contents
+            document.querySelectorAll('.step-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Show current step content
+            document.getElementById(`step${currentStep}Content`).classList.remove('hidden');
+            
+            // Update step indicators
+            for (let i = 1; i <= totalSteps; i++) {
+                const stepIndicator = document.getElementById(`step${i}`);
+                if (i < currentStep) {
+                    stepIndicator.className = 'w-8 h-8 bg-green-400 text-white rounded-full flex items-center justify-center text-sm font-bold';
+                    stepIndicator.innerHTML = '<i class="fas fa-check text-xs"></i>';
+                } else if (i === currentStep) {
+                    stepIndicator.className = 'w-8 h-8 bg-pink-400 text-white rounded-full flex items-center justify-center text-sm font-bold';
+                    stepIndicator.textContent = i;
+                } else {
+                    stepIndicator.className = 'w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-bold';
+                    stepIndicator.textContent = i;
+                }
+            }
+            
+            // Update navigation buttons
+            prevBtn.classList.toggle('hidden', currentStep === 1);
+            nextBtn.classList.toggle('hidden', currentStep === totalSteps);
+            submitBtn.classList.toggle('hidden', currentStep !== totalSteps);
+        }
+
+        // Handle login
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulate login validation
+            if (email && password) {
+                loginModal.classList.remove('active');
+                showNotification('Login successful! Welcome back to BUBULU!', 'success');
+                // In a real app, you would handle authentication here
+            } else {
+                showNotification('Please fill in all fields', 'error');
+            }
+        }
+
+        // Generate voucher code using MD5 algorithm (simulated)
+        function generateVoucher() {
+            const email = document.getElementById('email').value.toLowerCase().trim();
+            
+            // Simulate MD5 hash
+            const hash = simulateMD5(email);
+            const code = hash.substring(0, 12).toUpperCase();
+            
+            voucherCode.textContent = code;
+            
+            registrationModal.classList.remove('active');
+            voucherModal.classList.add('active');
+            
+            showNotification('Registration successful! Your voucher code is ready.', 'success');
+        }
+
+        // Simulate MD5 hash
+        function simulateMD5(str) {
+            let hash = 0;
+            if (str.length === 0) return hash.toString();
+            
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            
+            return Math.abs(hash).toString(16).padEnd(32, '0');
+        }
+
+        // Render raffles based on filter
+        function renderRaffles(filter) {
+            let filteredRaffles = [...raffles];
+            
+            if (filter === 'ending-soon') {
+                filteredRaffles = raffles.filter(r => {
+                    const hoursLeft = (r.endTime - new Date()) / (1000 * 60 * 60);
+                    return hoursLeft < 6;
+                });
+            } else if (filter === 'new') {
+                filteredRaffles = raffles.filter(r => r.featured);
+            }
+            
+            rafflesGrid.innerHTML = '';
+            
+            filteredRaffles.forEach(raffle => {
+                const raffleCard = createRaffleCard(raffle);
+                rafflesGrid.appendChild(raffleCard);
+            });
+        }
+
+        // Create raffle card element
+        function createRaffleCard(raffle) {
+            const card = document.createElement('div');
+            card.className = 'raffle-card bg-white shadow-lg card-hover';
+            
+            const statusBadge = raffle.status === 'active' 
+                ? '<span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">Active</span>'
+                : '<span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs font-medium">Closed</span>';
+            
+            card.innerHTML = `
+                <div class="relative">
+                    <img src="${raffle.image}" alt="${raffle.title}" class="w-full h-48 object-cover">
+                    <div class="absolute top-3 right-3">${statusBadge}</div>
+                    ${raffle.featured ? '<div class="absolute top-3 left-3"><i class="fas fa-star star text-xl"></i></div>' : ''}
+                    ${raffle.featured ? '<div class="absolute top-3 left-12 bg-pink-400 text-white px-2 py-1 rounded-full text-xs font-bold">FEATURED</div>' : ''}
+                </div>
+                <div class="p-5">
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">${raffle.title}</h3>
+                    <p class="text-gray-600 text-sm mb-4">${raffle.description}</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <p class="text-xs text-gray-500">Entry from</p>
+                            <p class="text-lg font-bold text-pink-400">£${raffle.price.toFixed(2)}</p>
+                        </div>
+                        <div class="countdown-container" data-end-time="${raffle.endTime.toISOString()}">
+                            <p class="text-xs text-gray-500 mb-1">Ends in</p>
+                            <div class="countdown text-sm font-medium"></div>
+                        </div>
+                    </div>
+                    <button class="w-full py-2 bg-pink-400 text-white rounded-full font-medium hover:bg-pink-500 transition">
+                        Enter Draw
+                    </button>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Start countdown timers
+        function startCountdownTimers() {
+            updateSuperDrawCountdown();
+            setInterval(updateSuperDrawCountdown, 1000);
+            
+            updateRaffleCountdowns();
+            setInterval(updateRaffleCountdowns, 1000);
+        }
+
+        // Update super draw countdown
+        function updateSuperDrawCountdown() {
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(0, 0, 0, 0);
+            
+            const diff = tomorrow - now;
+            
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('superDrawHours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('superDrawMinutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('superDrawSeconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Update raffle countdowns
+        function updateRaffleCountdowns() {
+            const countdownElements = document.querySelectorAll('.countdown-container');
+            
+            countdownElements.forEach(element => {
+                const endTime = new Date(element.dataset.endTime);
+                const now = new Date();
+                const diff = endTime - now;
+                
+                if (diff <= 0) {
+                    element.querySelector('.countdown').textContent = 'Ended';
+                    return;
+                }
+                
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                
+                if (hours > 24) {
+                    const days = Math.floor(hours / 24);
+                    element.querySelector('.countdown').textContent = `${days}d ${hours % 24}h`;
+                } else {
+                    element.querySelector('.countdown').textContent = `${hours}h ${minutes}m`;
+                }
+            });
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
